@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sample Login Application</title>
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f4f6f8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .card {
+            width: 380px;
+            background: #ffffff;
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+        }
+        h1 {
+            margin: 0 0 8px;
+            font-size: 28px;
+        }
+        p {
+            color: #4b5563;
+        }
+        label {
+            display: block;
+            margin-top: 16px;
+            font-weight: 700;
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 6px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 12px;
+            border: 0;
+            border-radius: 8px;
+            background: #1f6feb;
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #1a5fc8;
+        }
+        #message {
+            margin-top: 16px;
+            min-height: 22px;
+            font-weight: 700;
+        }
+        .error {
+            color: #b91c1c;
+        }
+        .success {
+            color: #047857;
+        }
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+<main class="card">
+    <section id="login-section">
+        <h1>Sign in</h1>
+        <p>Use the test credentials to access the secure area.</p>
+
+        <label for="username">Email address</label>
+        <input id="username" name="username" type="email" autocomplete="username" />
+
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" />
+
+        <button id="login-button" type="button">Login</button>
+        <div id="message" role="alert" aria-live="polite"></div>
+    </section>
+
+    <section id="secure-section" class="hidden">
+        <h1>Secure Area</h1>
+        <p id="secure-message" class="success">You logged into a secure area!</p>
+        <button id="logout-button" type="button">Logout</button>
+    </section>
+</main>
+
+<script>
+    const validUsername = 'admin@example.com';
+    const validPassword = 'Password123!';
+
+    const loginSection = document.getElementById('login-section');
+    const secureSection = document.getElementById('secure-section');
+    const usernameInput = document.getElementById('username');
+    const passwordInput = document.getElementById('password');
+    const message = document.getElementById('message');
+
+    function showLogin() {
+        secureSection.classList.add('hidden');
+        loginSection.classList.remove('hidden');
+        window.location.hash = '';
+    }
+
+    function showSecureArea() {
+        loginSection.classList.add('hidden');
+        secureSection.classList.remove('hidden');
+        window.location.hash = '#secure';
+    }
+
+    function showError(text) {
+        message.className = 'error';
+        message.textContent = text;
+    }
+
+    document.getElementById('login-button').addEventListener('click', function () {
+        const username = usernameInput.value.trim();
+        const password = passwordInput.value;
+
+        if (!username) {
+            showError('Username is required');
+            return;
+        }
+
+        if (!password) {
+            showError('Password is required');
+            return;
+        }
+
+        if (username !== validUsername) {
+            showError('Your username is invalid!');
+            return;
+        }
+
+        if (password !== validPassword) {
+            showError('Your password is invalid!');
+            return;
+        }
+
+        showSecureArea();
+    });
+
+    document.getElementById('logout-button').addEventListener('click', showLogin);
+</script>
+</body>
+</html>

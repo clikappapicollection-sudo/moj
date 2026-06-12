@@ -1,0 +1,12 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="HMCTS Login Automation Suite" verbose="1" parallel="false">
+    <listeners>
+        <listener class-name="uk.gov.hmcts.framework.core.TestListener"/>
+    </listeners>
+
+    <test name="Login Functionality Tests">
+        <classes>
+            <class name="uk.gov.hmcts.framework.tests.LoginTests"/>
+        </classes>
+    </test>
+</suite>
